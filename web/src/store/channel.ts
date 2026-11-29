@@ -1,6 +1,7 @@
 import { defineStore } from 'pinia';
 import { FetchNUI } from '../utils/nui';
 import { playPanicTone } from '../utils/sound';
+import { t } from '../utils/locale';
 import { channelAccess } from '../logic/access';
 import { useDeviceStore } from './device';
 import { useSettingsStore } from './settings';
@@ -120,7 +121,7 @@ export const useChannelStore = defineStore('channel', {
             const wasConnected = !!this.channel;
             if (state) return this.ApplyChannel(state);
             this.Reset();
-            if (wasConnected) useToastStore().Push('info', 'Disconnected from channel');
+            if (wasConnected) useToastStore().Push('info', t('toast_disconnected'));
         },
         /**
          * Kanal durumunu uygula. Kanal değiştiyse eski kanalın panikleri ve alt panelleri temizlenir.

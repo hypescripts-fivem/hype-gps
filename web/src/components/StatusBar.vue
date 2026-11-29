@@ -4,6 +4,7 @@ import { KeyRound, Lock, Satellite } from '@lucide/vue';
 import { useDeviceStore } from '../store/device';
 import { useChannelStore } from '../store/channel';
 import { formatClock } from '../utils/format';
+import { t } from '../utils/locale';
 
 const device = useDeviceStore();
 const channel = useChannelStore();
@@ -24,7 +25,7 @@ const clock = computed(() => formatClock(device.gameTime ?? { hour: now.value.ge
     <div class="flex h-8 shrink-0 items-center justify-between px-4 text-[11px] font-semibold tracking-wide text-text-muted">
         <span class="tabular-nums text-text-primary">{{ clock }}</span>
         <span v-if="channel.channel" class="flex items-center gap-1 rounded-full bg-bg-muted px-2 py-0.5 text-text-primary">
-            <span class="text-text-muted">CH</span>
+            <span class="text-text-muted">{{ t('channel_short') }}</span>
             <span class="tabular-nums">{{ channel.channel.id }}</span>
             <Lock v-if="channel.channel.jobLocked" :size="10" class="text-warning" />
             <KeyRound v-else-if="channel.channel.hasPassword" :size="10" class="text-accent" />

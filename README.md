@@ -153,7 +153,7 @@ No item images are included. Add `gps.png`, `gps_tracker.png` and `gps_tracker_p
 
 **5. Configure** `config/config.lua`: at least `mode`, `jobChannels` and `playerTrackerJobs` (see below).
 
-**6. Set the language** (`en` and `tr` included, add more in `locales/`):
+**6. Set the language** (`en`, `tr`, `de`, `es`, `fr`, `pt`, `ar`, `zh`, `hi` and `bn` included, add more in `locales/`):
 
 ```cfg
 setr ox:locale "en"

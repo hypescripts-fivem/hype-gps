@@ -87,6 +87,8 @@ export interface OpenPayload {
     trackers?: Tracker[];
     settings?: Settings;
     gameTime?: GameTime;
+    /** ox_lib lib.getLocales() */
+    locale?: Record<string, string>;
 }
 
 export interface NuiResponse<T = unknown> {

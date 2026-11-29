@@ -2,6 +2,7 @@ import { useDeviceStore } from '../store/device';
 import { useToastStore, type ToastType } from '../store/toasts';
 import { useChannelStore } from '../store/channel';
 import { useTrackersStore } from '../store/trackers';
+import { SetLocale } from './locale';
 import type { ChannelMember, ChannelState, GameTime, GpsPlayer, OpenPayload, PanicAlert, Tracker } from '../types';
 
 /** Lua → web mesajları (spec §7.2) — tek tablo */
@@ -16,6 +17,7 @@ const handlers: Record<string, (payload: any) => void> = {
     'nui/panic:clear': (payload: { memberId: number }) => useChannelStore().ClearPanic(payload.memberId),
     'nui/trackers': (payload: Tracker[]) => useTrackersStore().SetAll(payload ?? []),
     'nui/tracker': (payload: Tracker) => useTrackersStore().Upsert(payload),
+    'nui/locale': (payload: Record<string, string>) => SetLocale(payload),
     'nui/notify': (payload: { type: ToastType; text: string }) => useToastStore().Push(payload.type ?? 'info', payload.text),
 };
 

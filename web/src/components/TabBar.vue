@@ -1,14 +1,15 @@
 <script setup lang="ts">
 import { Crosshair, RadioTower, ScanSearch, Settings } from '@lucide/vue';
 import { useDeviceStore, type TabId } from '../store/device';
+import { t } from '../utils/locale';
 
 const device = useDeviceStore();
 
 const TABS: { id: TabId; label: string; icon: typeof RadioTower }[] = [
-    { id: 'channel', label: 'Channel', icon: RadioTower },
-    { id: 'trackers', label: 'Trackers', icon: Crosshair },
-    { id: 'scan', label: 'Scan', icon: ScanSearch },
-    { id: 'settings', label: 'Settings', icon: Settings },
+    { id: 'channel', get label() { return t('tab_channel'); }, icon: RadioTower },
+    { id: 'trackers', get label() { return t('tab_trackers'); }, icon: Crosshair },
+    { id: 'scan', get label() { return t('tab_scan'); }, icon: ScanSearch },
+    { id: 'settings', get label() { return t('tab_settings'); }, icon: Settings },
 ];
 </script>
 

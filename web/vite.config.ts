@@ -10,6 +10,10 @@ export default defineConfig({
     outDir: 'build',
     emptyOutDir: true,
   },
+  server: {
+    // Paketlenmiş ../locales/en.json önizlemede de okunabilsin
+    fs: { allow: ['..'] },
+  },
   test: {
     environment: 'happy-dom',
   },

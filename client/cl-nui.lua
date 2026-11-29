@@ -68,6 +68,7 @@ RegisterNetEvent('hype-gps:client:open', function(payload)
 
     payload.settings = readSettings()
     payload.gameTime = { hour = GetClockHours(), minute = GetClockMinutes() }
+    payload.locale = lib.getLocales()
 
     if type(payload.trackers) == 'table' then
         ReplaceTrackers(payload.trackers)
@@ -139,6 +140,11 @@ for _, name in ipairs({
 }) do
     forwardToServer(name)
 end
+
+AddEventHandler('ox_lib:setLocale', function()
+    Wait(0)
+    SendNui('nui/locale', lib.getLocales())
+end)
 
 AddEventHandler('onResourceStop', function(resource)
     if resource == GetCurrentResourceName() and IsOpen then

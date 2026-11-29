@@ -3,6 +3,7 @@ import { computed, onBeforeUnmount, ref } from 'vue';
 import { Siren } from '@lucide/vue';
 import { useChannelStore } from '../store/channel';
 import { useToastStore } from '../store/toasts';
+import { t } from '../utils/locale';
 
 /** Yanlışlıkla tetiklenmesin diye basılı tutma süresi */
 const HOLD_MS = 1200;
@@ -16,9 +17,9 @@ let startedAt = 0;
 
 const disabled = computed(() => !channel.channel);
 const label = computed(() => {
-    if (disabled.value) return 'Join a channel first';
-    if (channel.panicActive) return progress.value > 0 ? 'Keep holding to cancel' : 'PANIC ACTIVE — hold to cancel';
-    return progress.value > 0 ? 'Keep holding…' : 'Hold for PANIC';
+    if (disabled.value) return t('panic_join_first');
+    if (channel.panicActive) return progress.value > 0 ? t('panic_keep_holding_cancel') : t('panic_active_hold_cancel');
+    return progress.value > 0 ? t('panic_keep_holding') : t('panic_hold');
 });
 
 function tick() {
@@ -43,7 +44,7 @@ async function fire() {
     const wasActive = channel.panicActive;
     const error = wasActive ? await channel.CancelPanic() : await channel.SendPanic();
     if (error) toasts.Error(error);
-    else toasts.Push(wasActive ? 'info' : 'error', wasActive ? 'Panic cancelled' : 'Panic sent to channel');
+    else toasts.Push(wasActive ? 'info' : 'error', wasActive ? t('toast_panic_cancelled') : t('toast_panic_sent'));
 }
 
 onBeforeUnmount(stop);

@@ -5,6 +5,7 @@ import { Button } from '@vezironi/veyra-ui';
 import { useScanStore } from '../store/scan';
 import { useToastStore } from '../store/toasts';
 import { errorMessage } from '../utils/errors';
+import { t } from '../utils/locale';
 
 const scan = useScanStore();
 const toasts = useToastStore();
@@ -15,7 +16,7 @@ const remaining = computed(() => found.value.filter((tracker) => !tracker.disabl
 async function disable(id: string) {
     const error = await scan.Disable(id);
     if (error) toasts.Error(error);
-    else toasts.Push('success', 'Tracker disabled');
+    else toasts.Push('success', t('toast_tracker_disabled'));
 }
 </script>
 
@@ -37,11 +38,11 @@ async function disable(id: string) {
             <span class="relative flex flex-col items-center gap-1">
                 <CarFront :size="30" :class="scan.status === 'scanning' ? 'text-accent' : 'text-text-muted'" />
                 <span class="text-xs font-bold tracking-wider uppercase" :class="scan.status === 'scanning' ? 'text-accent' : ''">
-                    {{ scan.status === 'scanning' ? 'Scanning…' : 'Scan vehicle' }}
+                    {{ scan.status === 'scanning' ? t('scan_scanning') : t('scan_vehicle') }}
                 </span>
             </span>
         </button>
-        <p class="mt-3 text-center text-xs text-text-muted">Stand next to a vehicle to sweep it for GPS trackers.</p>
+        <p class="mt-3 text-center text-xs text-text-muted">{{ t('scan_hint') }}</p>
 
         <!-- Sonuç -->
         <div v-if="scan.status === 'done'" class="mt-5 w-full rounded-2xl border border-border bg-bg-surface p-3.5">
@@ -60,15 +61,15 @@ async function disable(id: string) {
                     </span>
                     <div>
                         <p class="text-sm font-bold">
-                            {{ found.length === 0 ? 'Vehicle clean' : remaining ? `${remaining} tracker${remaining > 1 ? 's' : ''} found` : 'All trackers disabled' }}
+                            {{ found.length === 0 ? t('scan_clean') : remaining ? t(remaining > 1 ? 'scan_found_many' : 'scan_found_one', remaining) : t('scan_all_disabled') }}
                         </p>
                         <p class="font-mono text-[11px] text-text-muted">{{ scan.result.plate }} · {{ scan.result.model }}</p>
                     </div>
                 </div>
                 <div v-for="(tracker, index) in found" :key="tracker.id" class="mt-2.5 flex items-center justify-between rounded-lg bg-bg-muted px-2.5 py-1.5">
-                    <span class="text-xs font-semibold">GPS tracker #{{ index + 1 }}</span>
-                    <span v-if="tracker.disabled" class="flex items-center gap-1 text-xs font-semibold text-text-muted"><ShieldOff :size="13" /> Disabled</span>
-                    <Button v-else size="sm" variant="danger" @click="disable(tracker.id)">Disable</Button>
+                    <span class="text-xs font-semibold">{{ t('scan_tracker_item', index + 1) }}</span>
+                    <span v-if="tracker.disabled" class="flex items-center gap-1 text-xs font-semibold text-text-muted"><ShieldOff :size="13" /> {{ t('scan_disabled') }}</span>
+                    <Button v-else size="sm" variant="danger" @click="disable(tracker.id)">{{ t('scan_disable') }}</Button>
                 </div>
             </template>
         </div>

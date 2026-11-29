@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { X } from '@lucide/vue';
+import { t } from '../utils/locale';
 
 defineProps<{ open: boolean; title: string; subtitle?: string }>();
 const emit = defineEmits<{ close: [] }>();
@@ -16,7 +17,7 @@ const emit = defineEmits<{ close: [] }>();
                         <p class="text-base font-bold">{{ title }}</p>
                         <p v-if="subtitle" class="mt-0.5 text-xs text-text-muted">{{ subtitle }}</p>
                     </div>
-                    <button type="button" class="rounded-full bg-bg-muted p-1.5 text-text-muted hover:text-text-primary" aria-label="Close" @click="emit('close')">
+                    <button type="button" class="rounded-full bg-bg-muted p-1.5 text-text-muted hover:text-text-primary" :aria-label="t('close')" @click="emit('close')">
                         <X :size="16" />
                     </button>
                 </div>

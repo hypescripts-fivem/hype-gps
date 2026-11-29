@@ -4,6 +4,7 @@ import { canTrackPlayers, canUseDevice } from '../logic/access';
 import { useSettingsStore } from './settings';
 import { useChannelStore } from './channel';
 import { useTrackersStore } from './trackers';
+import { SetLocale } from '../utils/locale';
 import type { GameTime, GpsConfig, GpsPlayer, OpenPayload } from '../types';
 
 export type TabId = 'channel' | 'trackers' | 'scan' | 'settings';
@@ -26,6 +27,7 @@ export const useDeviceStore = defineStore('device', {
             const channel = useChannelStore();
             channel.ClearTransient();
             channel.closedCard = null;
+            if (payload.locale) SetLocale(payload.locale);
             this.player = { ...payload.player };
             this.config = payload.config;
             if (payload.gameTime) this.gameTime = payload.gameTime;

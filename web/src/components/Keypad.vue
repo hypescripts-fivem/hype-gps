@@ -2,6 +2,7 @@
 import { onBeforeUnmount, onMounted } from 'vue';
 import { Check, Delete } from '@lucide/vue';
 import { Button } from '@vezironi/veyra-ui';
+import { t } from '../utils/locale';
 
 const props = withDefaults(
     defineProps<{
@@ -12,7 +13,7 @@ const props = withDefaults(
         submitDisabled?: boolean;
         submitLabel?: string;
     }>(),
-    { keyboard: true, submitDisabled: false, submitLabel: 'Connect' },
+    { keyboard: true, submitDisabled: false },
 );
 
 const emit = defineEmits<{ 'update:modelValue': [value: string]; submit: [] }>();
@@ -47,13 +48,13 @@ const digitKey = [key, '!bg-bg-muted hover:!bg-bg-muted-hover'];
 <template>
     <div class="grid grid-cols-3 gap-2">
         <Button v-for="digit in DIGITS" :key="digit" variant="secondary" size="lg" :class="digitKey" @mousedown.prevent @click="press(digit)">{{ digit }}</Button>
-        <Button variant="secondary" size="lg" :class="[...digitKey, 'text-text-muted']" aria-label="Delete" @mousedown.prevent @click="backspace">
+        <Button variant="secondary" size="lg" :class="[...digitKey, 'text-text-muted']" :aria-label="t('keypad_delete')" @mousedown.prevent @click="backspace">
             <Delete :size="19" />
         </Button>
         <Button variant="secondary" size="lg" :class="digitKey" @mousedown.prevent @click="press('0')">0</Button>
         <Button variant="primary" size="lg" :class="[key, '!gap-1 !text-sm']" :disabled="submitDisabled" @mousedown.prevent @click="submit">
             <Check :size="17" :stroke-width="2.6" />
-            {{ submitLabel }}
+            {{ submitLabel ?? t('keypad_connect') }}
         </Button>
     </div>
 </template>

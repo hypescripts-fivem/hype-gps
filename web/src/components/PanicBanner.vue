@@ -4,6 +4,7 @@ import { useChannelStore } from '../store/channel';
 import { useToastStore } from '../store/toasts';
 import { useNow } from '../composables/useNow';
 import { timeAgo } from '../utils/format';
+import { t } from '../utils/locale';
 
 const channel = useChannelStore();
 const toasts = useToastStore();
@@ -12,7 +13,7 @@ const now = useNow(15_000);
 async function waypoint(memberId: number) {
     const error = await channel.Waypoint(memberId);
     if (error) toasts.Error(error);
-    else toasts.Push('success', 'Waypoint set');
+    else toasts.Push('success', t('toast_waypoint_set'));
 }
 </script>
 
@@ -33,13 +34,13 @@ async function waypoint(memberId: number) {
             </span>
             <span class="min-w-0 flex-1">
                 <span class="block truncate text-sm font-bold">{{ alert.name }}</span>
-                <span class="block text-[11px] opacity-85">pressed panic · CH {{ alert.channelId }}<template v-if="alert.callsign"> · {{ alert.callsign }}</template> · {{ timeAgo(alert.time, now) }}</span>
+                <span class="block text-[11px] opacity-85">{{ t('panic_banner_pressed', alert.channelId) }}<template v-if="alert.callsign"> · {{ alert.callsign }}</template> · {{ timeAgo(alert.time, now) }}</span>
             </span>
             <button type="button" class="flex items-center gap-1 rounded-lg bg-white/20 px-2 py-1.5 text-xs font-bold hover:bg-white/30" @click="waypoint(alert.memberId)">
                 <MapPin :size="13" />
-                Go
+                {{ t('panic_banner_go') }}
             </button>
-            <button type="button" class="rounded-lg p-1 opacity-80 hover:bg-white/20 hover:opacity-100" aria-label="Dismiss" @click="channel.ClearPanic(alert.memberId)">
+            <button type="button" class="rounded-lg p-1 opacity-80 hover:bg-white/20 hover:opacity-100" :aria-label="t('dismiss')" @click="channel.ClearPanic(alert.memberId)">
                 <X :size="14" />
             </button>
         </div>

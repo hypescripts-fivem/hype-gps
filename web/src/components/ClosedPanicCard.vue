@@ -3,6 +3,7 @@ import { computed } from 'vue';
 import { Siren } from '@lucide/vue';
 import { useChannelStore } from '../store/channel';
 import { useDeviceStore } from '../store/device';
+import { t } from '../utils/locale';
 
 const channel = useChannelStore();
 const device = useDeviceStore();
@@ -20,9 +21,9 @@ const alert = computed(() => (device.visible ? null : channel.closedCard));
                 <Siren :size="22" class="relative" />
             </span>
             <span class="min-w-0 flex-1">
-                <span class="block text-[11px] font-bold tracking-[0.16em] text-[#fda4af] uppercase">Panic · CH {{ alert.channelId }}<template v-if="alert.callsign"> · {{ alert.callsign }}</template></span>
+                <span class="block text-[11px] font-bold tracking-[0.16em] text-[#fda4af] uppercase">{{ t('panic_card_title', alert.channelId) }}<template v-if="alert.callsign"> · {{ alert.callsign }}</template></span>
                 <span class="block truncate text-sm font-bold">{{ alert.name }}</span>
-                <span class="block text-xs text-white/60">Open your GPS to respond</span>
+                <span class="block text-xs text-white/60">{{ t('panic_card_hint') }}</span>
             </span>
         </div>
     </Transition>

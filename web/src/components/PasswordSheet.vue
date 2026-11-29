@@ -4,6 +4,7 @@ import { Button } from '@vezironi/veyra-ui';
 import BottomSheet from './BottomSheet.vue';
 import Keypad from './Keypad.vue';
 import { useDeviceStore } from '../store/device';
+import { t } from '../utils/locale';
 
 /**
  * mode 'enter': şifreli kanala giriş · mode 'set': sahip şifre koyar/değiştirir/kaldırır
@@ -36,8 +37,8 @@ async function shake() {
 
 defineExpose({ shake });
 
-const title = computed(() => (props.mode === 'enter' ? `Channel ${props.channelId} is locked` : props.hasPassword ? 'Change password' : 'Set password'));
-const subtitle = computed(() => (props.mode === 'enter' ? 'Enter the channel password' : `${range.value[0]}–${range.value[1]} digits. Members already inside stay connected.`));
+const title = computed(() => (props.mode === 'enter' ? t('password_locked_title', props.channelId) : props.hasPassword ? t('password_change') : t('password_set')));
+const subtitle = computed(() => (props.mode === 'enter' ? t('password_enter') : t('password_set_hint', range.value[0], range.value[1])));
 </script>
 
 <template>
@@ -51,8 +52,8 @@ const subtitle = computed(() => (props.mode === 'enter' ? 'Enter the channel pas
                     :class="index <= value.length ? 'scale-110 bg-accent' : index <= range[0] ? 'bg-border' : 'bg-border/50'"
                 />
             </div>
-            <Keypad v-model="value" :max-length="range[1]" :submit-disabled="!valid" :submit-label="mode === 'enter' ? 'Unlock' : 'Save'" @submit="emit('submit', value)" />
-            <Button v-if="mode === 'set' && hasPassword" variant="outline" class="mt-3 w-full !text-danger" @click="emit('remove')">Remove password</Button>
+            <Keypad v-model="value" :max-length="range[1]" :submit-disabled="!valid" :submit-label="mode === 'enter' ? t('password_unlock') : t('save')" @submit="emit('submit', value)" />
+            <Button v-if="mode === 'set' && hasPassword" variant="outline" class="mt-3 w-full !text-danger" @click="emit('remove')">{{ t('password_remove') }}</Button>
         </div>
     </BottomSheet>
 </template>

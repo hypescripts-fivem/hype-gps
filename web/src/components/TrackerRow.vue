@@ -5,6 +5,7 @@ import { Badge, Tooltip } from '@vezironi/veyra-ui';
 import { useTrackersStore, MAX_LABEL } from '../store/trackers';
 import { useToastStore } from '../store/toasts';
 import { formatDistance, timeAgo } from '../utils/format';
+import { t } from '../utils/locale';
 import type { Tracker } from '../types';
 
 const props = defineProps<{ tracker: Tracker; now: number }>();
@@ -20,9 +21,9 @@ const confirmRemove = ref(false);
 let confirmTimer: ReturnType<typeof setTimeout> | undefined;
 
 const STATUS = {
-    active: { text: 'Active', variant: 'success' },
-    lost: { text: 'Signal lost', variant: 'muted' },
-    disabled: { text: 'Removed', variant: 'danger' },
+    active: { get text() { return t('tracker_status_active'); }, variant: 'success' },
+    lost: { get text() { return t('tracker_status_lost'); }, variant: 'muted' },
+    disabled: { get text() { return t('tracker_status_disabled'); }, variant: 'danger' },
 } as const;
 
 const status = computed(() => STATUS[props.tracker.status]);
@@ -57,7 +58,7 @@ function remove() {
         return;
     }
     clearTimeout(confirmTimer);
-    run(() => trackers.Remove(props.tracker.id), 'Tracker removed');
+    run(() => trackers.Remove(props.tracker.id), t('toast_tracker_removed'));
 }
 
 const iconButton = 'flex size-7 items-center justify-center rounded-lg text-text-muted transition hover:bg-bg-muted hover:text-text-primary disabled:opacity-30 disabled:hover:bg-transparent';
@@ -86,24 +87,24 @@ const iconButton = 'flex size-7 items-center justify-center rounded-lg text-text
                 <p v-else class="truncate text-sm font-semibold">{{ tracker.label }}</p>
                 <Badge class="mt-1" :variant="status.variant" dot>{{ status.text }}</Badge>
                 <p class="mt-1 truncate text-[11px] text-text-muted">
-                    {{ live ? 'Updated' : 'Last seen' }} {{ timeAgo(tracker.lastSeen, now) }}<span v-if="live && tracker.distance !== undefined" class="tabular-nums"> · {{ formatDistance(tracker.distance) }}</span>
+                    {{ live ? t('tracker_updated') : t('tracker_last_seen') }} {{ timeAgo(tracker.lastSeen, now) }}<span v-if="live && tracker.distance !== undefined" class="tabular-nums"> · {{ formatDistance(tracker.distance) }}</span>
                 </p>
             </div>
         </div>
         <div class="mt-1.5 flex items-center justify-end gap-0.5 border-t border-border pt-1.5">
-            <Tooltip :content="tracker.blip ? 'Hide blip' : 'Show blip'" side="top">
-                <button type="button" :class="iconButton" :disabled="!live" :aria-label="tracker.blip ? 'Hide blip' : 'Show blip'" @click="run(() => trackers.ToggleBlip(tracker.id))">
+            <Tooltip :content="tracker.blip ? t('hide_blip') : t('show_blip')" side="top">
+                <button type="button" :class="iconButton" :disabled="!live" :aria-label="tracker.blip ? t('hide_blip') : t('show_blip')" @click="run(() => trackers.ToggleBlip(tracker.id))">
                     <Eye v-if="tracker.blip" :size="15" class="text-accent" />
                     <EyeOff v-else :size="15" />
                 </button>
             </Tooltip>
-            <Tooltip content="Set waypoint" side="top">
-                <button type="button" :class="iconButton" :disabled="!live" aria-label="Set waypoint" @click="run(() => trackers.Waypoint(tracker.id), 'Waypoint set')">
+            <Tooltip :content="t('set_waypoint')" side="top">
+                <button type="button" :class="iconButton" :disabled="!live" :aria-label="t('set_waypoint')" @click="run(() => trackers.Waypoint(tracker.id), t('toast_waypoint_set'))">
                     <MapPin :size="15" />
                 </button>
             </Tooltip>
-            <Tooltip content="Rename" side="top">
-                <button type="button" :class="iconButton" title="Rename" aria-label="Rename" @click="startEdit">
+            <Tooltip :content="t('rename')" side="top">
+                <button type="button" :class="iconButton" :title="t('rename')" :aria-label="t('rename')" @click="startEdit">
                     <Pencil :size="14" />
                 </button>
             </Tooltip>
@@ -114,7 +115,7 @@ const iconButton = 'flex size-7 items-center justify-center rounded-lg text-text
                 @click="remove"
             >
                 <Trash2 :size="15" />
-                <span v-if="confirmRemove">Confirm?</span>
+                <span v-if="confirmRemove">{{ t('tracker_confirm_remove') }}</span>
             </button>
         </div>
     </div>

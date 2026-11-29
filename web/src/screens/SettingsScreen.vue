@@ -8,6 +8,7 @@ import { useSettingsStore } from '../store/settings';
 import { useDeviceStore } from '../store/device';
 import { useToastStore } from '../store/toasts';
 import { isNative } from '../utils/nui';
+import { t } from '../utils/locale';
 import type { GpsPlayer, Theme } from '../types';
 
 const settings = useSettingsStore();
@@ -19,13 +20,13 @@ const callsign = ref(device.callsign);
 async function saveCallsign() {
     if (await device.SetCallsign(callsign.value.trim())) {
         callsign.value = device.callsign;
-        toasts.Push('success', 'Callsign saved');
+        toasts.Push('success', t('toast_callsign_saved'));
     }
 }
 
 const THEMES = [
-    { value: 'dark', label: 'Dark', icon: Moon },
-    { value: 'light', label: 'Light', icon: Sun },
+    { value: 'dark', get label() { return t('settings_theme_dark'); }, icon: Moon },
+    { value: 'light', get label() { return t('settings_theme_light'); }, icon: Sun },
 ];
 
 const theme = computed({
@@ -38,7 +39,7 @@ const sound = computed({
     set: (value: boolean) => settings.Set({ sound: value }),
 });
 
-const access = computed(() => (device.config?.mode === 'leo' ? 'Law enforcement' : 'Everyone'));
+const access = computed(() => (device.config?.mode === 'leo' ? t('settings_access_leo') : t('settings_access_everyone')));
 
 // --- Sadece tarayıcı önizlemesi: Lua olmadan meslek/mesai değiştirip akışları denemek için ---
 const PREVIEW_JOBS = [
@@ -72,8 +73,8 @@ async function plantTracker() {
 
 <template>
     <div class="flex flex-1 flex-col gap-5 px-4 pt-3 pb-3">
-        <SettingsSection :icon="Palette" title="Appearance">
-            <SettingRow title="Theme">
+        <SettingsSection :icon="Palette" :title="t('settings_appearance')">
+            <SettingRow :title="t('settings_theme')">
                 <!-- Veyra Tabs görünümü, sadece ikon -->
                 <div role="tablist" class="inline-flex gap-x-1 rounded-full border border-border bg-bg-surface p-1">
                     <button
@@ -94,15 +95,15 @@ async function plantTracker() {
             </SettingRow>
         </SettingsSection>
 
-        <SettingsSection :icon="Bell" title="Notifications">
-            <SettingRow title="Alert sound" description="Siren when someone panics">
+        <SettingsSection :icon="Bell" :title="t('settings_notifications')">
+            <SettingRow :title="t('settings_alert_sound')" :description="t('settings_alert_sound_description')">
                 <Switch v-model="sound" />
             </SettingRow>
         </SettingsSection>
 
-        <SettingsSection :icon="IdCard" title="Identity">
+        <SettingsSection :icon="IdCard" :title="t('settings_identity')">
             <div class="py-2.5">
-                <p class="mb-2 text-sm font-semibold">Callsign</p>
+                <p class="mb-2 text-sm font-semibold">{{ t('settings_callsign') }}</p>
                 <form class="flex gap-2" @submit.prevent="saveCallsign">
                     <input
                         v-model="callsign"
@@ -110,22 +111,22 @@ async function plantTracker() {
                         placeholder="1-A-12"
                         class="h-9 min-w-0 flex-1 rounded-md border border-border bg-bg-surface px-3 font-mono text-sm font-bold outline-none placeholder:text-text-faint focus:border-text-faint"
                     />
-                    <Button type="submit" size="sm" variant="secondary" class="!h-9">Save</Button>
+                    <Button type="submit" size="sm" variant="secondary" class="!h-9">{{ t('save') }}</Button>
                 </form>
             </div>
         </SettingsSection>
 
-        <SettingsSection :icon="Smartphone" title="Device">
-            <SettingRow title="Owner">
+        <SettingsSection :icon="Smartphone" :title="t('settings_device')">
+            <SettingRow :title="t('settings_owner')">
                 <span class="text-sm font-semibold">{{ device.player?.name ?? '—' }}</span>
             </SettingRow>
-            <SettingRow title="Job">
+            <SettingRow :title="t('settings_job')">
                 <span class="text-sm font-semibold capitalize">{{ device.player?.job ?? '—' }}</span>
             </SettingRow>
-            <SettingRow title="Duty" description="Secure channels need on duty">
-                <Badge :variant="device.player?.onDuty ? 'success' : 'muted'" dot>{{ device.player?.onDuty ? 'On duty' : 'Off duty' }}</Badge>
+            <SettingRow :title="t('settings_duty')" :description="t('settings_duty_description')">
+                <Badge :variant="device.player?.onDuty ? 'success' : 'muted'" dot>{{ device.player?.onDuty ? t('settings_on_duty') : t('settings_off_duty') }}</Badge>
             </SettingRow>
-            <SettingRow title="Access">
+            <SettingRow :title="t('settings_access')">
                 <span class="text-sm font-semibold">{{ access }}</span>
             </SettingRow>
         </SettingsSection>
