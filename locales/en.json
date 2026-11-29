@@ -1,0 +1,14 @@
+{
+    "notify_title": "GPS",
+    "error_no_item": "You do not have a GPS device.",
+    "error_no_player": "Your character is not ready yet.",
+    "notify_kicked": "You were removed from the channel.",
+    "notify_channel_no_item": "You left the channel because you no longer have a GPS device.",
+    "notify_channel_off_duty": "You left the channel because you are off duty.",
+    "notify_channel_access_denied": "You left the channel because you can no longer use the GPS device.",
+    "notify_access_lost": "Your GPS device is no longer available. Tracker updates are paused.",
+    "blip_vehicle_tracker": "Vehicle tracker",
+    "blip_person_tracker": "Person tracker",
+    "progress_install_tracker": "Installing tracker...",
+    "tracker_disabled": "A tracker was removed"
+}

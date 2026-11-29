@@ -1,0 +1,14 @@
+{
+    "notify_title": "GPS",
+    "error_no_item": "Üzerinde GPS cihazı yok.",
+    "error_no_player": "Karakterin henüz hazır değil.",
+    "notify_kicked": "Kanaldan atıldın.",
+    "notify_channel_no_item": "GPS cihazın olmadığı için kanaldan ayrıldın.",
+    "notify_channel_off_duty": "Mesai dışı olduğun için kanaldan ayrıldın.",
+    "notify_channel_access_denied": "GPS cihazını artık kullanamadığın için kanaldan ayrıldın.",
+    "notify_access_lost": "GPS cihazın artık yok. Tracker güncellemeleri durdu.",
+    "blip_vehicle_tracker": "Araç takip cihazı",
+    "blip_person_tracker": "Kişi takip cihazı",
+    "progress_install_tracker": "Takip cihazı takılıyor...",
+    "tracker_disabled": "Bir takip cihazı kaldırıldı"
+}

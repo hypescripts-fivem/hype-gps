@@ -1,0 +1,57 @@
+/*
+ * GPS teması = Veyra UI token'ları (MDT ile aynı). Böylece veyra bileşenleri ve kendi
+ * utility'lerimiz (bg-bg-surface, text-text-muted...) aynı renkleri kullanır.
+ * Açık tema veyra'nın [data-theme=light] değerleridir; :root ile aynı özgüllükte olduğu için
+ * burada :root[data-theme="light"] ile tekrar tanımlanır (yoksa bizim :root değerleri ezer).
+ * Kasa (frame.png) temadan bağımsız.
+ */
+@theme {
+    --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+
+    --color-bg-base: #0a0a0a;
+    --color-bg-surface: #0f0f0f;
+    --color-bg-muted: #1a1a1a;
+    --color-bg-muted-hover: #252525;
+    --color-bg-muted-active: #2a2a2a;
+    --color-bg-elevated: #262626;
+    --color-bg-inset: #0a0a0a;
+    --color-border: #1f1f1f;
+    --color-text-primary: #ffffff;
+    --color-text-muted: #a3a3a3;
+    --color-text-faint: #525252;
+    --color-ring: #ffffff80;
+    --color-inverse: #ffffff;
+    --color-text-inverse: #0a0a0a;
+    --color-success: #34d399;
+    --color-danger: #f87171;
+    --color-warning: #fbbf24;
+    --color-info: #e5e5e5;
+
+    /* GPS'e özel vurgu (aktif sekme, kendi satırımız...): veyra gibi tek renkli, mavi yok */
+    --color-accent: #ffffff;
+    --color-accent-ink: #0a0a0a;
+}
+
+:root[data-theme="light"] {
+    --color-bg-base: #ffffff;
+    --color-bg-surface: #fafafa;
+    --color-bg-muted: #f5f5f5;
+    --color-bg-muted-hover: #e5e5e5;
+    --color-bg-muted-active: #d4d4d4;
+    --color-bg-elevated: #e5e5e5;
+    --color-bg-inset: #f5f5f5;
+    --color-border: #e5e5e5;
+    --color-text-primary: #0a0a0a;
+    --color-text-muted: #525252;
+    --color-text-faint: #8a8a8a;
+    --color-ring: #0a0a0a80;
+    --color-inverse: #0a0a0a;
+    --color-text-inverse: #ffffff;
+    --color-success: #047857;
+    --color-danger: #b91c1c;
+    --color-warning: #b45309;
+    --color-info: #262626;
+    --color-accent: #0a0a0a;
+    --color-accent-ink: #ffffff;
+}

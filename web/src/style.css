@@ -1,0 +1,66 @@
+@import "tailwindcss";
+@import "./theme.css";
+
+:root,
+:root[data-theme] {
+    color-scheme: normal;
+}
+
+html,
+body,
+#app {
+    margin: 0;
+    width: 100%;
+    height: 100%;
+    /* NUI oyunun üstünde çizilir: arka plan şeffaf */
+    background: transparent;
+    overflow: hidden;
+}
+
+body {
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    user-select: none;
+}
+
+/* İnce, temaya uyan kaydırma çubuğu */
+.gps-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-border) transparent;
+}
+
+.gps-scroll::-webkit-scrollbar {
+    width: 4px;
+}
+
+.gps-scroll::-webkit-scrollbar-thumb {
+    background: var(--color-border);
+    border-radius: 4px;
+}
+
+@keyframes gps-shake {
+    0%, 100% { transform: translateX(0); }
+    20%, 60% { transform: translateX(-6px); }
+    40%, 80% { transform: translateX(6px); }
+}
+
+.gps-shake {
+    animation: gps-shake 0.35s ease-in-out;
+}
+
+@keyframes gps-ping {
+    0% { transform: scale(0.4); opacity: 0.7; }
+    100% { transform: scale(1.6); opacity: 0; }
+}
+
+.gps-ping {
+    animation: gps-ping 1.6s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+@keyframes gps-sweep {
+    to { transform: rotate(360deg); }
+}
+
+.gps-sweep {
+    animation: gps-sweep 1.4s linear infinite;
+}
