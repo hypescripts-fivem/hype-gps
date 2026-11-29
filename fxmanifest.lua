@@ -47,11 +47,3 @@ files {
 }
 
 ui_page 'web/build/index.html'
-
-escrow_ignore {
-    'config/*.lua',
-    'frameworks/**/*.lua',
-    'modules/**/*.lua',
-    'locales/*.json',
-    'INSTALL/*',
-}
